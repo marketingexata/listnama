@@ -138,9 +138,9 @@ c.restore();c.save();c.lineWidth=2/s;c.strokeStyle='#00bcd4';c.setLineDash([]);S
 if(S.sl){if(S.sl.x!=null){c.beginPath();c.moveTo(S.sl.x,0);c.lineTo(S.sl.x,H);c.stroke()}if(S.sl.y!=null){c.beginPath();c.moveTo(0,S.sl.y);c.lineTo(W,S.sl.y);c.stroke()}}c.restore()}}
 function list(c,p){const k=p.k,C=S.own[k]||cfg,{size,x,y,w,colGap,lineGap}=C,{cols,rows}=cfg,per=cols*rows,pt=size*.9+lineGap,cw=(w-colGap*(cols-1))/cols,al=C.al||'left';c.fillStyle=C.color;c.font=fnt(C.font,size,C.bold);c.textBaseline='alphabetic';
 const dn=n=>{n=C.words>0?n.split(' ').slice(0,C.words).join(' '):n;return C.upper?n.toUpperCase():n},mw=t=>C.ls?[...t].reduce((a,h)=>a+c.measureText(h).width+C.ls,-C.ls):c.measureText(t).width;
-let mn=0;pages().forEach(q=>q.names.slice(0,per).forEach((n,i)=>{mn=Math.max(mn,q.start+i)}));const n0=mw('0'.repeat(String(mn).length)+'.'),gap=size*(C.ng??.3);
+let mn=0,mx3=0;pages().forEach(q=>q.names.slice(0,per).forEach((n,i)=>{mn=Math.max(mn,q.start+i);const d=dn(n);if(d.trim().split(/\s+/).length<=3)mx3=Math.max(mx3,mw(d))}));const n0=mw('0'.repeat(String(mn).length)+'.'),gap=size*(C.ng??.3),kk=Math.min(1,(cw-n0-gap)/(mx3||1));
 for(let i=0;i<per&&i<p.names.length;i++){const nm=dn(p.names[i]),num=(p.start+i)+'.',nwid=mw(nm);c.save();c.translate(x+Math.floor(i/rows)*(cw+colGap),y+size*.7+(i%rows)*pt);
-if(C.uni){const reg=cw-n0-gap,ks=Math.min(1,reg/(nwid||1));T(c,num,n0-mw(num),0,C.ls,'left');c.save();c.translate(n0+gap+(al=='center'?(reg-nwid*ks)/2:al=='right'?reg-nwid*ks:0),0);c.scale(ks,ks);T(c,nm,0,0,C.ls,'left');c.restore()}
+if(C.uni){const reg=cw-n0-gap,ks=nm.trim().split(/\s+/).length<=3?kk:Math.min(kk,reg/(nwid||1));T(c,num,n0-mw(num),0,C.ls,'left');c.save();c.translate(n0+gap+(al=='center'?(reg-nwid*ks)/2:al=='right'?reg-nwid*ks:0),0);c.scale(ks,ks);T(c,nm,0,0,C.ls,'left');c.restore()}
 else{const ki=Math.min(1,cw/((n0+gap+nwid)||1)),reg=cw/ki-n0-gap;c.scale(ki,1);T(c,num,n0-mw(num),0,C.ls,'left');T(c,nm,n0+gap+(al=='center'?(reg-nwid)/2:al=='right'?reg-nwid:0),0,C.ls,'left')}
 c.restore()}
 C._b={cx:x+w/2,cy:y+rows*pt/2,w,h:rows*pt,rot:0,cw,pt}}
